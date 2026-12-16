@@ -2870,7 +2870,7 @@ decoration {
     border-radius: 0px;
     box-shadow: 0 0px 0px 2px #8fa876; }
   messagedialog.csd decoration {
-    border-radius: 8px; }
+    border-radius: 8px 8px 0 0; }
   .solid-csd decoration {
     border-radius: 0;
     margin: 0;
@@ -4019,6 +4019,8 @@ window.background.lightdm .lightdm-combo {
 @define-color wm_icon_unfocused_bg #555555;
 @define-color wm_icon_hover_bg #C4C7CC;
 @define-color wm_icon_active_bg #ffffff;
+@define-color theme_unfocused_selected_bg_color #8fa876;
+@define-color theme_unfocused_selected_fg_color #ffffff;
 /* Based on _Adwaita-base.scss from libhandy */
 popover.combo {
   padding: 0; }

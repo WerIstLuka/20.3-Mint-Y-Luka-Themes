@@ -43,6 +43,58 @@ printdialog paper {
   font-weight: 700;
   font-size: 1.364em; }
 
+.hover-click-dialog {
+  padding: 6px;
+  border-radius: 12px; }
+  .hover-click-dialog .dialog-content-box {
+    margin: 0;
+    spacing: 0;
+    max-width: auto; }
+
+.hover-click-header {
+  height: 20px; }
+
+.hover-click-box,
+.hover-click-actions {
+  spacing: 4px; }
+
+.hover-click-button {
+  background-color: transparent;
+  border-radius: 6px;
+  padding: 6px; }
+  .hover-click-button:checked {
+    border: 1px solid;
+    border-color: #c5cac0;
+    color: rgba(0, 0, 0, 0.87);
+    background-color: #92b372; }
+  .hover-click-button:checked:hover {
+    border: 1px solid;
+    border-color: #c5cac0;
+    color: rgba(0, 0, 0, 0.87);
+    background-color: #789d55; }
+
+.hover-click-button-box {
+  spacing: 4px; }
+
+.hover-click-button-label {
+  text-align: center; }
+
+.hover-click-separator {
+  background-color: #c0c5bb; }
+
+.hover-click-box.vertical .hover-click-separator {
+  height: 1px;
+  margin: 4px 0; }
+
+.hover-click-box.horizontal .hover-click-separator {
+  width: 1px;
+  margin: 0 4px; }
+
+.hover-click-lock-button {
+  background-color: transparent;
+  border-radius: 6px;
+  padding: 6px; }
+
 stage {
   color: rgba(0, 0, 0, 0.87); }
 
@@ -187,27 +239,36 @@ StScrollBar {
   border-right-width: 1px;
   border-left-width: 5px; }
 
-.check-box CinnamonGenericContainer {
+.check-box CinnamonGenericContainer,
+.check-box-2 CinnamonGenericContainer {
   spacing: .2em;
   min-height: 30px;
   padding-top: 2px; }
 
-.check-box StLabel {
+.check-box StLabel,
+.check-box-2 StLabel {
   font-weight: normal; }
 
-.check-box StBin {
+.check-box StBin,
+.check-box-2 StBin {
   width: 16px;
   height: 16px;
   background-image: url("light-assets/checkbox/checkbox-unchecked.svg"); }
 
-.check-box:focus StBin {
+.check-box:focus StBin,
+.check-box-2:focus StBin {
   background-image: url("light-assets/checkbox/checkbox-unchecked-focused.svg"); }
 
-.check-box:checked StBin {
+.check-box:checked StBin,
+.check-box-2:checked StBin {
   background-image: url("light-assets/checkbox/checkbox-checked.svg"); }
 
-.check-box:focus:checked StBin {
+.check-box:focus:checked StBin,
+.check-box-2:focus:checked StBin {
   background-image: url("light-assets/checkbox/checkbox-checked-focused.svg"); }
+
+.check-box-2 StBoxLayout {
+  spacing: .5em; }
 
 .radiobutton CinnamonGenericContainer {
   spacing: .2em;
@@ -1710,32 +1771,32 @@ StScrollBar {
   font-weight: 700;
   font-size: 1em; }
 
-.polkit-dialog-user-combo {
+.polkit-dialog-user-combo, .hover-click-button, .hover-click-lock-button {
   border: 1px solid;
   border-color: #c5cac0;
   color: rgba(0, 0, 0, 0.87);
   background-color: #f3f4f2; }
-  .polkit-dialog-user-combo:focus {
+  .polkit-dialog-user-combo:focus, .hover-click-button:focus, .hover-click-lock-button:focus {
     border: 1px solid;
     border-color: #c5cac0;
     color: rgba(0, 0, 0, 0.87);
     background-color: #f3f4f2;
     border-color: #a7ae9f; }
-  .polkit-dialog-user-combo:hover {
+  .polkit-dialog-user-combo:hover, .hover-click-button:hover, .hover-click-lock-button:hover {
     border: 1px solid;
     border-color: #c5cac0;
     color: rgba(0, 0, 0, 0.87);
     background-color: #daddd6; }
-  .polkit-dialog-user-combo:insensitive {
+  .polkit-dialog-user-combo:insensitive, .hover-click-button:insensitive, .hover-click-lock-button:insensitive {
     border: 1px solid;
     color: rgba(0, 0, 0, 0.37);
     background-color: #f3f4f2; }
-  .polkit-dialog-user-combo:selected, .polkit-dialog-user-combo:active {
+  .polkit-dialog-user-combo:selected, .hover-click-button:selected, .hover-click-lock-button:selected, .polkit-dialog-user-combo:active, .hover-click-button:active, .hover-click-lock-button:active {
     border: 1px solid;
     border-color: #c5cac0;
     color: rgba(0, 0, 0, 0.87);
     background-color: #e6e8e4; }
-  .polkit-dialog-user-combo:checked {
+  .polkit-dialog-user-combo:checked, .hover-click-button:checked, .hover-click-lock-button:checked {
     border: 1px solid;
     border-color: #c5cac0;
     color: rgba(0, 0, 0, 0.87);
@@ -1909,7 +1970,10 @@ StScrollBar {
     spacing: 16px;
     margin-bottom: 12px; }
   .prompt-dialog-password-entry {
-    width: 20em; }
+    width: 20em;
+    min-height: 22px;
+    padding: 6px 9px;
+    -st-progress-color: #92b372; }
   .prompt-dialog-password-layout {
     spacing: 8px; }
   .prompt-dialog-error-label, .prompt-dialog-info-label, .prompt-dialog-null-label {
@@ -2246,28 +2310,24 @@ On-Screen Keyboard (>= Cinnamon 6.6)
       .screen-shield .prompt-dialog .user-icon StIcon {
         padding: 0; }
     .screen-shield .prompt-dialog-password-entry {
-      width: 20em;
-      padding: 7px;
       border-radius: 6px;
-      caret-size: 1px;
       caret-color: #92b372;
       color: white;
       background-color: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      selection-background-color: #92b372;
-      selected-color: #ffffff;
-      transition-duration: 300ms; }
+      border: 1px solid rgba(255, 255, 255, 0.4); }
       .screen-shield .prompt-dialog-password-entry:focus {
         border-color: #92b372; }
-      .screen-shield .prompt-dialog-password-entry StIcon.capslock-warning {
-        icon-size: 16px;
-        warning-color: #F27835;
-        padding: 0 4px; }
       .screen-shield .prompt-dialog-password-entry StLabel.hint-text {
         color: rgba(255, 255, 255, 0.5); }
       .screen-shield .prompt-dialog-password-entry StIcon.peek-password {
-        icon-size: 16px;
         color: white; }
+    .screen-shield .prompt-dialog-error-label {
+      font-size: 1em;
+      padding: 6px 12px;
+      border-radius: 6px;
+      color: #fd7b74;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background-color: rgba(255, 255, 255, 0.15); }
   .screen-shield .clock-widget {
     padding: 7px;
     spacing: 7px; }
