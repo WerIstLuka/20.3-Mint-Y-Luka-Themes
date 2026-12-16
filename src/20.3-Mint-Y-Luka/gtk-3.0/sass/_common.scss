@@ -3123,7 +3123,7 @@ decoration {
     box-shadow: 0 0px 0px 2px $_wm_border;
   }
 
-  messagedialog.csd & { border-radius: 8px; }
+  messagedialog.csd & { border-radius: 8px 8px 0 0; }
 
   .solid-csd & {
     border-radius: 0;
