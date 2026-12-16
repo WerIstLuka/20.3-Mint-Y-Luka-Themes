@@ -63,15 +63,6 @@
 
       StIcon.peek-password { color: white; }
     }
-
-    &-error-label {
-      @include fontsize(11pt);
-      padding: 6px 12px;
-      border-radius: $radius;
-      color: lighten($error_color, 12%);
-      border: 1px solid transparentize(white, 0.9);
-      background-color: transparentize(white, 0.85);
-    }
   }
 
   // Clock widget

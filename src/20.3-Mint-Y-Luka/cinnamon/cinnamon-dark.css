@@ -162,6 +162,11 @@ stage {
     icon-size: 16px;
     warning-color: #F27835;
     padding: 0 4px; }
+  #appmenu-search-entry StLabel.hint-text, .prompt-dialog-password-entry StLabel.hint-text, .run-dialog-entry StLabel.hint-text, #menu-search-entry StLabel.hint-text, .popup-menu #notification StEntry StLabel.hint-text {
+    color: rgba(255, 255, 255, 0.17); }
+  #appmenu-search-entry StIcon.peek-password, .prompt-dialog-password-entry StIcon.peek-password, .run-dialog-entry StIcon.peek-password, #menu-search-entry StIcon.peek-password, .popup-menu #notification StEntry StIcon.peek-password {
+    icon-size: 16px;
+    color: rgba(255, 255, 255, 0.87); }
 
 .notification StEntry {
   padding: 7px;
@@ -2319,13 +2324,6 @@ On-Screen Keyboard (>= Cinnamon 6.6)
         color: rgba(255, 255, 255, 0.5); }
       .screen-shield .prompt-dialog-password-entry StIcon.peek-password {
         color: white; }
-    .screen-shield .prompt-dialog-error-label {
-      font-size: 1em;
-      padding: 6px 12px;
-      border-radius: 6px;
-      color: #fd7b74;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background-color: rgba(255, 255, 255, 0.15); }
   .screen-shield .clock-widget {
     padding: 7px;
     spacing: 7px; }
