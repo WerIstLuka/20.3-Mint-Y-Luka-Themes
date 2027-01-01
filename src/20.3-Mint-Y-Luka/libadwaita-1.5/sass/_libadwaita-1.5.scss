@@ -80,27 +80,6 @@ clamp > box {
   border-spacing: 24px;
 }
 
-list.boxed-list,
-widget.notes-section {
-  border: 1px solid $borders_color;
-  border-radius: 0px;
-  background: $base_color;
-}
-
-list.boxed-list {
-  > row.entry,
-  > row:not(.expander) {
-    padding: 5px 8px;
-    min-height: 30px;
-  }
-  > row.expander > box row > box > box {
-    padding: 5px;
-    min-height: 30px;
-  }
-  > row > box box > image { padding-left: 10px; }
-  .about & { margin: 4px 20px; }
-}
-
 preferencesgroup label.heading {
   font-size: 100%;
 }
@@ -164,10 +143,6 @@ widget.response-area.compact {
   }
 }
 
-// make the borders show up correctly
-viewswitcher, stackswitcher {
-  button { background-clip: padding-box; }
-}
 // gnome-clocks is ignoring everything i throw at it thats not in the inspector
 // i checked the source and there is nothing preventing it from working
 // todo
@@ -254,10 +229,11 @@ bottom-sheet {
   }
 }
 
-spinbutton {
-  &:dir(ltr) { margin-left: 50px; }
-  &:dir(rtl) { margin-right: 50px; }
-}
+// no idea what this was for but it looks weird in the inspector
+// spinbutton {
+//   &:dir(ltr) { margin-left: 50px; }
+//   &:dir(rtl) { margin-right: 50px; }
+// }
 
 headerbar,
 %titlebar {

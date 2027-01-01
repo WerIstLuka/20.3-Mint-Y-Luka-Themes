@@ -1032,7 +1032,7 @@ searchbar > revealer > box {
   border-width: 0 0 1px; }
 
 windowcontrols {
-  border-spacing: 6px; }
+  border-spacing: 0; }
   windowcontrols:not(.empty).start:dir(ltr), windowcontrols:not(.empty).end:dir(rtl) {
     margin-right: 7px; }
   windowcontrols:not(.empty).start:dir(rtl), windowcontrols:not(.empty).end:dir(ltr) {
@@ -1044,6 +1044,12 @@ windowcontrols {
     border-color: transparent;
     background-color: transparent;
     background-image: none; }
+    windowcontrols button.image-button.maximize, windowcontrols button.maximize, windowcontrols button.image-button.minimize, windowcontrols button.minimize {
+      padding-left: 3px;
+      padding-right: 3px; }
+    windowcontrols button.image-button.close, windowcontrols button.close {
+      padding-left: 3px;
+      padding-right: 0; }
     windowcontrols button:hover {
       color: rgba(255, 255, 255, 0.87);
       border-color: rgba(13, 13, 13, 0.4);
@@ -1059,22 +1065,24 @@ windowcontrols {
       background-repeat: no-repeat;
       border-width: 0; }
     windowcontrols button.close {
-      background-image: radial-gradient(circle at 50%, #8fa876, #8fa876 65%, #2b2b2b 65%); }
+      padding-right: 0;
+      background-origin: content-box;
+      background-image: radial-gradient(circle at 50%, #8fa876, #8fa876 65%, #2b2b2b 70%); }
       windowcontrols button.close, windowcontrols button.close:hover, windowcontrols button.close:active, windowcontrols button.close:backdrop {
         color: #ffffff; }
       windowcontrols button.close:backdrop {
-        background-image: radial-gradient(circle at 50%, #626262, #626262 65%, #2b2b2b 65%); }
+        background-image: radial-gradient(circle at 50%, #626262, #626262 65%, #2b2b2b 70%); }
       windowcontrols button.close:hover {
-        background-image: radial-gradient(circle at 50%, #9cb286, #9cb286 65%, #2b2b2b 65%); }
+        background-image: radial-gradient(circle at 50%, #9cb286, #9cb286 65%, #2b2b2b 70%); }
       windowcontrols button.close:active {
-        background-image: radial-gradient(circle at 50%, #829e66, #829e66 65%, #2b2b2b 65%); }
+        background-image: radial-gradient(circle at 50%, #829e66, #829e66 65%, #2b2b2b 70%); }
     windowcontrols button.maximize:backdrop, windowcontrols button.minimize:backdrop {
       color: #626262; }
     windowcontrols button.maximize:hover, windowcontrols button.maximize:hover:backdrop, windowcontrols button.minimize:hover, windowcontrols button.minimize:hover:backdrop {
       color: rgba(255, 255, 255, 0.87);
-      background-image: radial-gradient(circle at 50%, #4c4c4c, #4c4c4c 65%, #2b2b2b 65%); }
+      background-image: radial-gradient(circle at 50%, #4c4c4c, #4c4c4c 65%, #2b2b2b 70%); }
     windowcontrols button.maximize:active, windowcontrols button.maximize:active:backdrop, windowcontrols button.minimize:active, windowcontrols button.minimize:active:backdrop {
-      background-image: radial-gradient(circle at 50%, #949494, #949494 65%, #2b2b2b 65%); }
+      background-image: radial-gradient(circle at 50%, #949494, #949494 65%, #2b2b2b 70%); }
 
 headerbar,
 .titlebar:not(headerbar) {
@@ -3143,6 +3151,33 @@ selection {
   color: white; }
   selection:focus-within {
     background-color: #8fa876; }
+
+list.boxed-list,
+widget.notes-section {
+  border: 1px solid #292929;
+  border-radius: 0px;
+  background: #404040; }
+
+list.boxed-list > row.entry,
+list.boxed-list > row:not(.expander) {
+  padding: 5px 8px;
+  min-height: 30px; }
+
+list.boxed-list > row.expander > box row > box > box {
+  padding: 5px;
+  min-height: 30px; }
+
+list.boxed-list > row > box box > image {
+  padding-left: 10px; }
+
+.about list.boxed-list {
+  margin: 4px 20px; }
+
+columnview.data-table.list.view > listview.view > row.activatable:active, iconview.list > listview.view > row.activatable:active {
+  color: #DADADA; }
+
+viewswitcher button, stackswitcher button {
+  background-clip: padding-box; }
 
 @define-color theme_fg_color rgba(255, 255, 255, 0.87);
 @define-color theme_text_color #DADADA;

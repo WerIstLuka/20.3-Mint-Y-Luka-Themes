@@ -1074,7 +1074,8 @@ searchbar > revealer > box {
 windowcontrols {
   $_wm_backdrop_icon_color: if($variant == 'light', darken($wm_icon_unfocused_bg, 5%), lighten($wm_icon_unfocused_bg, 5%));
 
-  border-spacing: 6px;
+  // default is 6 but that is VERY wide
+  border-spacing: 0;
 
   &:not(.empty) {
     &.start:dir(ltr),
@@ -1094,6 +1095,17 @@ windowcontrols {
     @extend .image-button;
 
     padding: 5px 2px;
+
+    &.image-button {
+      &.maximize, &.minimize {
+        padding-left: 3px;
+        padding-right: 3px;
+      }
+      &.close {
+        padding-left: 3px;
+        padding-right: 0;
+      }
+    }
 
     @include button(undecorated);
     // &:hover, &:active, &:checked { background-color: transparent; }
@@ -1119,6 +1131,11 @@ windowcontrols {
       &, &:hover, &:active, &:backdrop {
         color: $selected_fg_color;
       }
+
+      // make windowcontrols just like gtk3
+      padding-right: 0;
+      background-origin: content-box;
+
       @include draw_circle($selected_bg_color);
 
       &:backdrop { @include draw-circle($_wm_backdrop_icon_color); }
@@ -3668,8 +3685,44 @@ menubutton {
   }
 }
 
+//
+// Luka Fixes
+// some of this stuff moved from _libadwaita-1.5.scss
+//
+
 selection {
   background-color: $selected_bg_color;
   color: white;
   &:focus-within { background-color: $selected_bg_color; }
+}
+
+list.boxed-list,
+widget.notes-section {
+  border: 1px solid $borders_color;
+  border-radius: 0px;
+  background: $base_color;
+}
+
+list.boxed-list {
+  > row.entry,
+  > row:not(.expander) {
+    padding: 5px 8px;
+    min-height: 30px;
+  }
+  > row.expander > box row > box > box {
+    padding: 5px;
+    min-height: 30px;
+  }
+  > row > box box > image { padding-left: 10px; }
+  .about & { margin: 4px 20px; }
+}
+
+// dont brighten the text in the inspector css list view on the right when clicking
+columnview.data-table.list.view > listview.view > row.activatable:active {
+  color: $text_color;
+}
+
+// make the borders show up correctly
+viewswitcher, stackswitcher {
+  button { background-clip: padding-box; }
 }
