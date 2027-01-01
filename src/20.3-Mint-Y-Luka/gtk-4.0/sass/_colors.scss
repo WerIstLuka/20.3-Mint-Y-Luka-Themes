@@ -59,7 +59,7 @@ $filechooser_bg: $header_bg;
 
 $tooltip_bg_color: $base_color;
 $tooltip_fg_color: $text_color;
-$tooltip_border_color: #d0d0d0;
+$tooltip_border_color: $selected_bg_color;
 
 $osd_fg_color: #dbdbdb;
 $osd_bg_color: if($variant == 'light', #404040, #353535);
